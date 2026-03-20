@@ -1,0 +1,13 @@
+{
+  "name": "campus-rent",
+  "version": "1.0.0",
+  "description": "A platform for students to lend and rent products on a campus.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

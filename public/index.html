@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Rent | The Ultimate Student Marketplace</title>
+    <meta name="description" content="Lend and rent products between students inside your campus.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav class="navbar glass">
+        <div class="logo">
+            <span class="logo-icon">🚀</span>
+            <h1>Campus Rent</h1>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="active">Discover</a>
+            <a href="#" class="cart-icon" onclick="viewCart()">🛒 <span id="cart-count">0</span></a>
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle Theme">☀️</button>
+            <a href="add-product.html" class="btn-primary">List a Product</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="hero">
+            <h2 class="hero-title">Rent, Lend & Connect.</h2>
+            <p class="hero-subtitle">The smartest way to get what you need on campus without breaking the bank.</p>
+        </header>
+
+        <section class="products-section">
+            <div class="section-header">
+                <h3>Trending items recently listed</h3>
+                <div class="filters">
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">Electronics</button>
+                    <button class="filter-btn">Stationery</button>
+                    <button class="filter-btn">Books</button>
+                </div>
+            </div>
+            
+            <div id="product-grid" class="product-grid">
+                <!-- Products will be injected here via JS -->
+                <div class="loading">Loading products...</div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

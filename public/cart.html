@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | Campus Rent</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .cart-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .cart-items {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 3fr 1fr 1fr 1fr;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--glass-border);
+            color: var(--text-main);
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-name {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .checkout-box {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            height: fit-content;
+            backdrop-filter: blur(10px);
+            color: var(--text-main);
+        }
+
+        .checkout-total {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 1rem 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        @media (max-width: 768px) {
+            .cart-container {
+                grid-template-columns: 1fr;
+            }
+            .cart-item {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+                text-align: right;
+            }
+            .item-name {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🚀</span>
+            <h1><a href="/" style="text-decoration:none; color:inherit; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Campus Rent</a></h1>
+        </div>
+        <div class="nav-links">
+            <a href="/">Discover</a>
+            <a href="#" class="cart-icon" onclick="viewCart()">🛒 <span id="cart-count">0</span></a>
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle Theme">☀️</button>
+            <a href="add-product.html" class="btn-primary">List a Product</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h2 class="hero-title" style="font-size: 2.5rem; text-align: left; margin-bottom: 0;">Your Cart</h2>
+        
+        <div class="cart-container" id="cart-container">
+            <!-- Injected by JS -->
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('cart-container');
+
+            window.renderCart = function() {
+                // Ensure cart array is retrieved dynamically
+                const currentCart = JSON.parse(localStorage.getItem('cart')) || [];
+                
+                if (currentCart.length === 0) {
+                    container.innerHTML = `<div class="cart-items" style="text-align:center;"><h3 style="color:var(--dark);">Your cart is empty.</h3><p style="margin-top:1rem;"><a href="/" class="btn-primary" style="display:inline-block;">Browse Items</a></p></div>`;
+                    return;
+                }
+
+                let itemsHTML = `<div class="cart-items">
+                    <div class="cart-item" style="font-weight:800; color:var(--text-muted); padding-bottom:0.5rem;">
+                        <div>Product</div>
+                        <div>Price</div>
+                        <div>Qty</div>
+                        <div>Total</div>
+                    </div>`;
+                
+                let grandTotal = 0;
+
+                currentCart.forEach((item, index) => {
+                    const itemTotal = item.price * item.quantity;
+                    grandTotal += itemTotal;
+
+                    itemsHTML += `
+                        <div class="cart-item">
+                            <div class="item-name">${item.name}</div>
+                            <div>₹${item.price}</div>
+                            <div>
+                                <button onclick="updateQty(${index}, -1)" style="padding: 2px 8px; border-radius:5px; border:none; background:var(--glass-bg); color:var(--dark); cursor:pointer;">-</button>
+                                <span style="margin:0 10px; font-weight:600;">${item.quantity}</span>
+                                <button onclick="updateQty(${index}, 1)" style="padding: 2px 8px; border-radius:5px; border:none; background:var(--glass-bg); color:var(--dark); cursor:pointer;">+</button>
+                            </div>
+                            <div style="font-weight:600; color:var(--dark);">₹${itemTotal}</div>
+                        </div>
+                    `;
+                });
+
+                itemsHTML += `</div>`;
+
+                // Checkout Box
+                const checkoutHTML = `
+                    <div class="checkout-box">
+                        <h3 style="color:var(--dark); margin-bottom:1rem;">Order Summary</h3>
+                        <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+                            <span>Subtotal</span>
+                            <span>₹${grandTotal}</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; margin-bottom:1rem; padding-bottom:1rem; border-bottom:1px solid var(--glass-border);">
+                            <span>Handling Fee</span>
+                            <span>₹10</span>
+                        </div>
+                        <div class="checkout-total">
+                            <span>Total</span>
+                            <span>₹${grandTotal + 10}</span>
+                        </div>
+                        <button class="btn-primary" style="width:100%; text-align:center; padding:1rem; margin-top:1rem; border:none;" onclick="processCheckout()">Secure Checkout</button>
+                    </div>
+                `;
+
+                container.innerHTML = itemsHTML + checkoutHTML;
+            }
+
+            window.updateQty = function(index, delta) {
+                const currentCart = JSON.parse(localStorage.getItem('cart')) || [];
+                currentCart[index].quantity += delta;
+                if (currentCart[index].quantity <= 0) {
+                    currentCart.splice(index, 1);
+                }
+                localStorage.setItem('cart', JSON.stringify(currentCart));
+                renderCart();
+                
+                // Force update navbar badge logic from script.js 
+                // Because we define window.updateCartBadge in script.js but we must call it here
+                if(typeof updateCartBadge === "function") {
+                    // Update global cart variable that script is using
+                    window.cart = currentCart;
+                    updateCartBadge();
+                } else {
+                    location.reload();
+                }
+            };
+
+            window.processCheckout = function() {
+                alert("Processing payment & notifying item owners... Checkout Successful!");
+                localStorage.removeItem('cart');
+                window.location.href = '/';
+            };
+
+            renderCart();
+        });
+    </script>
+</body>
+</html>
